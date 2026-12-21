@@ -32,7 +32,7 @@ const MAX_AGE_SLOTS = 1500;
 const MOM_WINDOW = 5; // price change over the last 5 trades
 const RECENT_WINDOW = 10; // trades used for buyer-spread statistics
 const RQ_MIN = SOL; // real SOL reserves between 1 and 10 SOL
-const RQ_MAX = 6n * SOL;
+const RQ_MAX = 8n * SOL;
 const BUY_SLIPPAGE_BPS = 2500;
 const SELL_SLIPPAGE_BPS = 2500;
 const MAX_ENTRIES_PER_MINT = 2;
@@ -58,7 +58,7 @@ interface Tier {
 }
 
 const TIERS: Tier[] = [
-  { momMin: 0.15, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 6, maxTopShare: 0.4 },
+  { momMin: 0.15, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 8, maxTopShare: 0.4 },
   { momMin: 0.08, minLastBuySol: 0.2, minRecentBuyers: 3, minTotalBuyers: 4, maxTopShare: 0.55 },
   { momMin: 0.03, minLastBuySol: 0.1, minRecentBuyers: 2, minTotalBuyers: 3, maxTopShare: 0.7 },
 ];
