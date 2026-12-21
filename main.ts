@@ -88,6 +88,7 @@ interface HeldInfo {
 
 const mints = new Map<string, MintInfo>();
 const held = new Map<string, HeldInfo>();
+const decisionPrice = new Map<string, number>(); // curve price when the buy was decided
 const entriesDone = new Map<string, number>();
 const roundTripCoins = new Set<string>();
 let firstSlot: number | null = null;
@@ -112,8 +113,8 @@ function pickTier(slot: number): Tier {
   const elapsed = Math.max(0, slot - firstSlot);
   const expected = (PACE_TARGET_COINS * Math.min(elapsed, PACE_FULL_SLOTS)) / PACE_FULL_SLOTS;
   const done = roundTripCoins.size;
-  if (done >= expected) return TIERS[0];
-  if (done >= expected * 0.55) return TIERS[1];
+  if (done >= expected * 0.7) return TIERS[0];
+  if (done >= expected * 0.4 || elapsed < 20000) return TIERS[1];
   return TIERS[2];
 }
 
@@ -146,7 +147,10 @@ await runBot({
       if (f.side === 'buy') {
         const pos = state.positions.get(f.mint);
         if (pos !== undefined && !held.has(f.mint)) {
-          const entryPrice = Number(pos.cost_lamports) / Number(pos.token_amount);
+          // Exit thresholds are measured from the decision-time curve price, so
+          // take-profit and stop are symmetric around the signal price rather
+          // than the fee-inclusive fill cost.
+          const entryPrice = decisionPrice.get(f.mint) ?? Number(pos.cost_lamports) / Number(pos.token_amount);
           const info = mintInfo(f.mint);
           held.set(f.mint, {
             entryPrice,
@@ -260,6 +264,7 @@ await runBot({
       if (size < MIN_BUY_LAMPORTS) continue;
       if (freeCash < size + tx) continue;
       orders.push({ side: 'buy', mint: c.mint, quote_lamports: size, max_slippage_bps: BUY_SLIPPAGE_BPS });
+      decisionPrice.set(c.mint, curvePrice(state, c.mint));
       freeCash -= size + tx;
       freeSlots -= 1;
       committed.add(c.mint);
