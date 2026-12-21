@@ -58,7 +58,7 @@ interface Tier {
 }
 
 const TIERS: Tier[] = [
-  { momMin: 0.15, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 8, maxTopShare: 0.4 },
+  { momMin: 0.2, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 6, maxTopShare: 0.4 },
   { momMin: 0.08, minLastBuySol: 0.2, minRecentBuyers: 3, minTotalBuyers: 4, maxTopShare: 0.55 },
   { momMin: 0.03, minLastBuySol: 0.1, minRecentBuyers: 2, minTotalBuyers: 3, maxTopShare: 0.7 },
 ];
