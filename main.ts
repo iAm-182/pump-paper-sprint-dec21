@@ -39,11 +39,11 @@ const MAX_ENTRIES_PER_MINT = 2;
 
 // ---- exit parameters ----
 const TAKE_PROFIT = 0.2;
-const STOP_LOSS = 0.06;
+const STOP_LOSS = 0.08;
 const TRAIL_ARM = 0.12;
 const TRAIL_DROP = 0.06;
-const MAX_HOLD_TRADES = 25;
-const MAX_HOLD_SLOTS = 600;
+const MAX_HOLD_TRADES = 35;
+const MAX_HOLD_SLOTS = 900;
 
 // ---- pacing: the guardrails need 20 round-trip coins; aim for 24 by ~4.5h of slots ----
 const PACE_TARGET_COINS = 24;
