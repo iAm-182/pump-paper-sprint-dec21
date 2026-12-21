@@ -38,10 +38,10 @@ const SELL_SLIPPAGE_BPS = 2500;
 const MAX_ENTRIES_PER_MINT = 2;
 
 // ---- exit parameters ----
-const TAKE_PROFIT = 0.25;
-const STOP_LOSS = 0.08;
-const TRAIL_ARM = 0.15;
-const TRAIL_DROP = 0.08;
+const TAKE_PROFIT = 0.2;
+const STOP_LOSS = 0.06;
+const TRAIL_ARM = 0.12;
+const TRAIL_DROP = 0.06;
 const MAX_HOLD_TRADES = 25;
 const MAX_HOLD_SLOTS = 600;
 
