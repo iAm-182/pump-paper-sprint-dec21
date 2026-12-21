@@ -38,10 +38,10 @@ const SELL_SLIPPAGE_BPS = 2500;
 const MAX_ENTRIES_PER_MINT = 2;
 
 // ---- exit parameters ----
-const TAKE_PROFIT = 0.2;
+const TAKE_PROFIT = 0.16;
 const STOP_LOSS = 0.08;
-const TRAIL_ARM = 0.12;
-const TRAIL_DROP = 0.06;
+const TRAIL_ARM = 0.1;
+const TRAIL_DROP = 0.05;
 const MAX_HOLD_TRADES = 35;
 const MAX_HOLD_SLOTS = 900;
 
@@ -58,7 +58,7 @@ interface Tier {
 }
 
 const TIERS: Tier[] = [
-  { momMin: 0.2, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 6, maxTopShare: 0.4 },
+  { momMin: 0.15, minLastBuySol: 0.3, minRecentBuyers: 3, minTotalBuyers: 6, maxTopShare: 0.4 },
   { momMin: 0.08, minLastBuySol: 0.2, minRecentBuyers: 3, minTotalBuyers: 4, maxTopShare: 0.55 },
   { momMin: 0.03, minLastBuySol: 0.1, minRecentBuyers: 2, minTotalBuyers: 3, maxTopShare: 0.7 },
 ];
